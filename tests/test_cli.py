@@ -22,3 +22,26 @@ def test_cli_reports_missing_config(monkeypatch, tmp_path):
     with pytest.raises(SystemExit) as exc:
         main()
     assert exc.value.code == 2
+
+
+def test_cli_automatically_uses_local_model(monkeypatch, tmp_path):
+    model = tmp_path / "models" / "default"
+    model.mkdir(parents=True)
+    monkeypatch.chdir(tmp_path)
+    create_app = Mock(return_value=object())
+    monkeypatch.setattr("obs_voice_controller.cli.create_app", create_app)
+    monkeypatch.setattr("obs_voice_controller.cli.uvicorn.run", Mock())
+    monkeypatch.setattr(sys, "argv", ["obs-voice-controller"])
+    main()
+    assert create_app.call_args.args[1] == model
+
+
+def test_simulation_overrides_local_model(monkeypatch, tmp_path):
+    (tmp_path / "models" / "default").mkdir(parents=True)
+    monkeypatch.chdir(tmp_path)
+    create_app = Mock(return_value=object())
+    monkeypatch.setattr("obs_voice_controller.cli.create_app", create_app)
+    monkeypatch.setattr("obs_voice_controller.cli.uvicorn.run", Mock())
+    monkeypatch.setattr(sys, "argv", ["obs-voice-controller", "--simulate"])
+    main()
+    assert create_app.call_args.args[1] is None

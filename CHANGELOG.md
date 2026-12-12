@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Restore one-command startup with a local default voice model and automatic microphone selection; support explicit simulation mode.
+
 - Added an original illustrative banner and clarified local installation steps.
 
 ## 0.1.0 (unreleased)

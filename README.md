@@ -44,13 +44,22 @@ python -m pip install --upgrade pip
 python -m pip install -e '.[dev,voice]'
 ```
 
-For simulation only, use `python -m pip install -e '.[dev]'`.
+For simulation only, use `python -m pip install -e '.[dev]'`. To enable voice by default, put or link a compatible Vosk model at `models/default` (the model is not included in this repository):
+
+```bash
+mkdir -p models
+ln -s /path/to/your/vosk-model models/default
+```
 
 ## Quick start and demo
 
 ```bash
-obs-voice-controller
+# From the repository root, with the virtual environment activated:
+python server.py
+# Or use the installed command: obs-voice-controller
 ```
+
+With a model at `models/default`, the microphone starts automatically. A device whose name contains `Digital Microphone` is preferred; otherwise the system default is used. Without a model, the app logs a warning and starts in simulation mode. Use `obs-voice-controller --simulate` to explicitly disable microphone capture.
 
 Open <http://127.0.0.1:8765/>. Enter `nivel máximo`, `activate star`, or `misión completada`. Open <http://127.0.0.1:8765/overlay> in a second tab to see live changes. That same URL can be used as an OBS Browser Source; the page has a transparent background.
 

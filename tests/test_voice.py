@@ -62,3 +62,41 @@ def test_missing_model_and_device_listing(monkeypatch, tmp_path: Path, capsys):
     assert "Mic" in capsys.readouterr().out
     with pytest.raises(ValueError, match="not found"):
         listen(tmp_path / "missing", None, lambda text: None, threading.Event())
+
+
+def test_auto_selects_digital_microphone(monkeypatch, tmp_path):
+    stop = threading.Event()
+    selected = []
+
+    def query(*args):
+        if not args:
+            return [
+                {"name": "Other", "max_input_channels": 1},
+                {"name": "Digital Microphone", "max_input_channels": 1},
+            ]
+        selected.append(args[0])
+        return {"default_samplerate": 16000}
+
+    class Stream:
+        def __init__(self, **kwargs):
+            selected.append(kwargs["device"])
+
+        def __enter__(self):
+            stop.set()
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    monkeypatch.setitem(
+        sys.modules,
+        "sounddevice",
+        SimpleNamespace(query_devices=query, RawInputStream=Stream),
+    )
+    monkeypatch.setitem(
+        sys.modules,
+        "vosk",
+        SimpleNamespace(Model=Mock(), KaldiRecognizer=Mock(), SetLogLevel=Mock()),
+    )
+    listen(tmp_path, None, lambda text: None, stop)
+    assert selected == [1, 1]

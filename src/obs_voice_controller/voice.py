@@ -33,6 +33,16 @@ def listen(
         raise ValueError(f"Vosk model directory not found: {model_path}")
     SetLogLevel(-1)
     model = Model(str(model_path))
+    if device is None:
+        device = next(
+            (
+                i
+                for i, item in enumerate(sd.query_devices())
+                if "digital microphone" in item["name"].lower()
+                and item["max_input_channels"]
+            ),
+            None,
+        )
     rate = int(sd.query_devices(device, "input")["default_samplerate"])
     recognizer = KaldiRecognizer(model, rate)
     chunks: queue.Queue[bytes] = queue.Queue(maxsize=64)
