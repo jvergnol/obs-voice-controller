@@ -35,16 +35,13 @@ flowchart LR
 
 ## Installation
 
-Requires Python 3.10 or newer. FFmpeg is not needed for this project. For voice capture, install PortAudio using your operating system's package manager if it is not already available, and obtain a compatible Vosk model separately. Check that model's license before using or redistributing it.
+Requires uv and Python 3.10 or newer. FFmpeg is not needed for this project. For voice capture, install PortAudio using your operating system's package manager if it is not already available, and obtain a compatible Vosk model separately. Check that model's license before using or redistributing it.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e '.[dev,voice]'
+uv sync --locked --extra voice
 ```
 
-For simulation only, use `python -m pip install -e '.[dev]'`. To enable voice by default, place a compatible Vosk model at `models/portfolio-model` (the model is not included in this repository):
+For simulation only, run `uv sync --locked` and use `uv run --locked obs-voice-controller --simulate`. Include `--extra voice` in `uv sync` and `uv run` commands when using the microphone. To enable voice by default, place a compatible Vosk model at `models/portfolio-model` (the model is not included in this repository):
 
 ```bash
 mkdir -p models
@@ -54,21 +51,21 @@ cp -a /path/to/your/vosk-model models/portfolio-model
 ## Quick start and demo
 
 ```bash
-# From the repository root, with the virtual environment activated:
-python server.py
-# Or use the installed command: obs-voice-controller
+# From the repository root, start without accessing the microphone:
+uv run --locked --extra voice obs-voice-controller --simulate
+# Omit --simulate to enable the local model when available.
 ```
 
-With a model at `models/portfolio-model`, the microphone starts automatically. A device whose name contains `Digital Microphone` is preferred; otherwise the system default is used. Without a model, the app logs a warning and starts in simulation mode. Use `obs-voice-controller --simulate` to explicitly disable microphone capture.
+With a model at `models/portfolio-model`, the microphone starts automatically. A device whose name contains `Digital Microphone` is preferred; otherwise the system default is used. Without a model, the app logs a warning and starts in simulation mode. Use `uv run --locked --extra voice obs-voice-controller --simulate` to explicitly disable microphone capture.
 
 Open <http://127.0.0.1:8766/>. Enter `nivel máximo`, `activate star`, or `misión completada`. Open <http://127.0.0.1:8766/overlay> in a second tab to see live changes. That same URL can be used as an OBS Browser Source; the page has a transparent background.
 
 ```bash
 # List microphones, then run offline speech recognition
-obs-voice-controller --list-devices
-obs-voice-controller --model /path/to/vosk-model --device 1
+uv run --locked --extra voice obs-voice-controller --list-devices
+uv run --locked --extra voice obs-voice-controller --model /path/to/vosk-model --device 1
 # Optional local settings and port
-obs-voice-controller --config commands.yaml --port 8766
+uv run --locked --extra voice obs-voice-controller --config commands.yaml --port 8766
 ```
 
 No model or third-party artwork is included. Provenance of the original prototype is recorded in `PROVENANCE.md`; the maintained application adapts its microphone capture and command/state behavior, while the overlay artwork is newly drawn in CSS and text.

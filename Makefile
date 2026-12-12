@@ -1,13 +1,13 @@
 .PHONY: install test lint format typecheck
 install:
-	python -m pip install -e '.[dev,voice]'
+	uv sync --locked --extra voice
 test:
-	python -m pytest --cov=obs_voice_controller
+	uv run --locked --extra voice pytest --cov=obs_voice_controller
 lint:
-	python -m ruff check src tests
-	python -m ruff format --check src tests
+	uv run --locked --extra voice ruff check src tests
+	uv run --locked --extra voice ruff format --check src tests
 format:
-	python -m ruff check --fix src tests
-	python -m ruff format src tests
+	uv run --locked --extra voice ruff check --fix src tests
+	uv run --locked --extra voice ruff format src tests
 typecheck:
-	python -m mypy src
+	uv run --locked --extra voice mypy src
