@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added an original illustrative banner and clarified local installation steps.
+
 ## 0.1.0 (unreleased)
 
 - Declared the WebSocket server transport and compatible test clients.

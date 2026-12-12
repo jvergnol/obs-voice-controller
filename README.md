@@ -1,5 +1,9 @@
 # OBS Voice Controller
 
+![Abstract microphone and five stars](docs/assets/banner.webp)
+
+*Original AI-generated illustration; not a screenshot of the application.*
+
 [![CI](https://github.com/jvergnol/obs-voice-controller/actions/workflows/ci.yml/badge.svg)](https://github.com/jvergnol/obs-voice-controller/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green)
 
 A local voice-driven overlay controller for streaming. Speech stays on your machine; a browser source receives state changes over WebSockets. The dashboard can simulate phrases without a microphone, Vosk model, or OBS. The CI badge will only resolve after publication and a successful Actions run.
@@ -36,6 +40,7 @@ Requires Python 3.10 or newer. FFmpeg is not needed for this project. For voice 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install --upgrade pip
 python -m pip install -e '.[dev,voice]'
 ```
 
