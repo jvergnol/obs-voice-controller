@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Use port 8766 by default to avoid the legacy OBS service on 8765.
+
 - Restore one-command startup with a local default voice model and automatic microphone selection; support explicit simulation mode.
 
 - Added an original illustrative banner and clarified local installation steps.

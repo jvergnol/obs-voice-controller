@@ -25,7 +25,7 @@ def test_cli_reports_missing_config(monkeypatch, tmp_path):
 
 
 def test_cli_automatically_uses_local_model(monkeypatch, tmp_path):
-    model = tmp_path / "models" / "default"
+    model = tmp_path / "models" / "portfolio-model"
     model.mkdir(parents=True)
     monkeypatch.chdir(tmp_path)
     create_app = Mock(return_value=object())
@@ -37,7 +37,7 @@ def test_cli_automatically_uses_local_model(monkeypatch, tmp_path):
 
 
 def test_simulation_overrides_local_model(monkeypatch, tmp_path):
-    (tmp_path / "models" / "default").mkdir(parents=True)
+    (tmp_path / "models" / "portfolio-model").mkdir(parents=True)
     monkeypatch.chdir(tmp_path)
     create_app = Mock(return_value=object())
     monkeypatch.setattr("obs_voice_controller.cli.create_app", create_app)
@@ -45,3 +45,12 @@ def test_simulation_overrides_local_model(monkeypatch, tmp_path):
     monkeypatch.setattr(sys, "argv", ["obs-voice-controller", "--simulate"])
     main()
     assert create_app.call_args.args[1] is None
+
+
+def test_default_port_is_separate_from_original(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    run = Mock()
+    monkeypatch.setattr("obs_voice_controller.cli.uvicorn.run", run)
+    monkeypatch.setattr(sys, "argv", ["obs-voice-controller", "--simulate"])
+    main()
+    assert run.call_args.kwargs["port"] == 8766

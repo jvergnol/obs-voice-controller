@@ -44,11 +44,11 @@ python -m pip install --upgrade pip
 python -m pip install -e '.[dev,voice]'
 ```
 
-For simulation only, use `python -m pip install -e '.[dev]'`. To enable voice by default, put or link a compatible Vosk model at `models/default` (the model is not included in this repository):
+For simulation only, use `python -m pip install -e '.[dev]'`. To enable voice by default, place a compatible Vosk model at `models/portfolio-model` (the model is not included in this repository):
 
 ```bash
 mkdir -p models
-ln -s /path/to/your/vosk-model models/default
+cp -a /path/to/your/vosk-model models/portfolio-model
 ```
 
 ## Quick start and demo
@@ -59,16 +59,16 @@ python server.py
 # Or use the installed command: obs-voice-controller
 ```
 
-With a model at `models/default`, the microphone starts automatically. A device whose name contains `Digital Microphone` is preferred; otherwise the system default is used. Without a model, the app logs a warning and starts in simulation mode. Use `obs-voice-controller --simulate` to explicitly disable microphone capture.
+With a model at `models/portfolio-model`, the microphone starts automatically. A device whose name contains `Digital Microphone` is preferred; otherwise the system default is used. Without a model, the app logs a warning and starts in simulation mode. Use `obs-voice-controller --simulate` to explicitly disable microphone capture.
 
-Open <http://127.0.0.1:8765/>. Enter `nivel máximo`, `activate star`, or `misión completada`. Open <http://127.0.0.1:8765/overlay> in a second tab to see live changes. That same URL can be used as an OBS Browser Source; the page has a transparent background.
+Open <http://127.0.0.1:8766/>. Enter `nivel máximo`, `activate star`, or `misión completada`. Open <http://127.0.0.1:8766/overlay> in a second tab to see live changes. That same URL can be used as an OBS Browser Source; the page has a transparent background.
 
 ```bash
 # List microphones, then run offline speech recognition
 obs-voice-controller --list-devices
 obs-voice-controller --model /path/to/vosk-model --device 1
 # Optional local settings and port
-obs-voice-controller --config commands.yaml --port 8765
+obs-voice-controller --config commands.yaml --port 8766
 ```
 
 No model or third-party artwork is included. Provenance of the original prototype is recorded in `PROVENANCE.md`; the maintained application adapts its microphone capture and command/state behavior, while the overlay artwork is newly drawn in CSS and text.
@@ -91,7 +91,7 @@ Restart the application after changing settings. The dashboard reports voice sta
 ## API and sample output
 
 ```bash
-curl -s -X POST http://127.0.0.1:8765/api/command \
+curl -s -X POST http://127.0.0.1:8766/api/command \
   -H 'Content-Type: application/json' -d '{"text":"nivel dos"}'
 ```
 
