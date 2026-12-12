@@ -1,0 +1,34 @@
+cooldown_seconds: 1.0
+counter_label: Stars
+commands:
+  level one: {action: set, level: 1}
+  level two: {action: set, level: 2}
+  level three: {action: set, level: 3}
+  level four: {action: set, level: 4}
+  level five: {action: set, level: 5}
+  maximum level: {action: set, level: 5}
+  reset level: {action: set, level: 0}
+  activate star: {action: increment}
+  remove star: {action: decrement}
+  show overlay: {action: show}
+  hide overlay: {action: hide}
+  nivel uno: {action: set, level: 1}
+  nivel dos: {action: set, level: 2}
+  nivel tres: {action: set, level: 3}
+  nivel cuatro: {action: set, level: 4}
+  nivel cinco: {action: set, level: 5}
+  nivel máximo: {action: set, level: 5}
+  nivel cero: {action: set, level: 0}
+  activar estrella: {action: increment}
+  quitar estrella: {action: decrement}
+  mostrar overlay: {action: show}
+  ocultar overlay: {action: hide}
+  activando estrella: {action: increment}
+  reiniciar estrellas: {action: set, level: 0}
+  misión completada: {action: complete}
+  nivel 0: {action: set, level: 0}
+  nivel 1: {action: set, level: 1}
+  nivel 2: {action: set, level: 2}
+  nivel 3: {action: set, level: 3}
+  nivel 4: {action: set, level: 4}
+  nivel 5: {action: set, level: 5}
