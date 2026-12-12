@@ -1,6 +1,6 @@
 # Provenance
 
-The prior `~/Proyectos/obs-voice-control` application predates this portfolio. Its files were inspected and its working code was adapted into this repository; the source project was not modified. The following behavior and code paths were carried forward:
+The prior local `obs-voice-control` application predates this portfolio. Its files were inspected and its working code was adapted into this repository; the source project was not modified. The following behavior and code paths were carried forward:
 
 - `server.py:normalize`: NFD Unicode decomposition and removal of combining marks were copied into `commands.normalize`; lowercasing was changed to case-folding.
 - `server.py:command`: Spanish level words and digits, `nivel máximo`, `activar estrella`, `activando estrella`, `quitar estrella`, `reiniciar estrellas`, `misión completada`, clamping levels to 0–5 and clearing completion on a level change were moved into the YAML command map, parser and state processor. The original state keys `level`, `done`, and `seq` correspond to `level`, `done`, and `revision`.

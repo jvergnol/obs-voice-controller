@@ -2,4 +2,5 @@
 
 ## 0.1.0 (unreleased)
 
+- Declared the WebSocket server transport and compatible test clients.
 - Adapted the existing local OBS voice prototype into a configurable local application with a simulation dashboard and WebSocket overlay.
